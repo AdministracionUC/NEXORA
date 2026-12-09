@@ -130,6 +130,6 @@ $("#bcon").onclick=()=>{const u=$("#url").value.trim();if(!u)return;try{localSto
 $("#bdemo").onclick=()=>{clearInterval(timer);try{localStorage.removeItem("nexora_url")}catch(e){}S.fix=false;load(DEMO,"Datos de demostración")};
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;clearInterval(timer);const r=new FileReader();r.onload=ev=>{const wb=XLSX.read(ev.target.result,{type:"array"}),g=n=>{const s=wb.Sheets[wb.SheetNames.find(x=>N(x)===n)]||null;return s?XLSX.utils.sheet_to_json(s,{header:1,defval:""}):null};
  const a=g("INDICADORES")||XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});S.fix=false;load({indicadores:a,procesos:g("PROCESOS")||[]},"Excel: "+f.name)};r.readAsArrayBuffer(f)};
-let u=new URLSearchParams(location.search).get("sheet");try{u=u||localStorage.getItem("nexora_url")}catch(e){}
+let u=new URLSearchParams(location.search).get("sheet")||"https://script.google.com/macros/s/AKfycbyWyT9TKalT6w03goKDsuCSGtVWv4dnKma7oZBGLLmJO3zn0ld2bDw3VZytRLL9j0e1Tg/exec";try{u=u||localStorage.getItem("nexora_url")}catch(e){}
 if(u){$("#url").value=u;load(DEMO,"Datos de demostración");connect(u)}else load(DEMO,"Datos de demostración");
 </script></body></html>
