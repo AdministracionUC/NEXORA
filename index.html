@@ -84,6 +84,7 @@ nav,.bar,#areas{justify-content:center}.bar{flex-direction:column}
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><label class="btn">📂 Subir Excel<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label><a class="btn" href="NEXORA_plantilla.xlsx" download style="text-decoration:none">⬇ Descargar plantilla</a><button class="btn" id="bdemo">↺ Volver a demo</button></div></div>
  </div>
  <div class="glass pad"><h3>Cómo se interpreta tu plantilla</h3><p class="src">• <b>SENTIDO</b>: «Mayor es mejor» o «Menor es mejor». • <b>META</b>: valor objetivo. • Verde = en meta · Ámbar = a menos de 5 % de la meta · Rojo = fuera de meta. • Las filas con «PRESUPUESTO PLANIFICADO» y «PRESUPUESTO EJECUTADO» alimentan el gráfico de presupuesto. • Los porcentajes van como fracción (0.92 = 92 %).</p></div>
+<div class="glass pad" style="margin-top:14px"><h3>🔎 Lo que NEXORA leyó del presupuesto</h3><div id="diag" class="src"></div></div>
 </section>
 <p style="text-align:center;color:var(--dim);font-size:11.5px;margin-top:26px">NEXORA · Conexión · Inteligencia · Transformación</p>
 </div>
@@ -98,7 +99,7 @@ const num=v=>{if(v===""||v==null)return null;if(typeof v==="number")return isFin
 function parse(g){const h=g.findIndex(r=>r.some(c=>N(c)==="ENERO"));if(h<0)return[];const H=g[h].map(N),ci=k=>H.findIndex(x=>x.startsWith(k)),cA=Math.max(ci("AREA"),ci("PROCESO")),cI=ci("INDICADOR"),cM=ci("METRICA"),cS=ci("SENTIDO"),cG=ci("META"),cE=H.indexOf("ENERO");let area="",out=[];
  for(const r of g.slice(h+1)){if(r[cA])area=String(r[cA]).trim();const name=String(r[cI]||"").trim();if(!name)continue;out.push({area,name,unit:String(r[cM]||"#").trim(),dir:/MENOR|BAJA/.test(N(r[cS]))?-1:1,meta:num(r[cG]),vals:Array.from({length:12},(_,i)=>num(r[cE+i]))})}return out}
 function parseProc(g){return g.slice(1).filter(r=>r[1]).map(r=>({area:String(r[0]||"").trim(),p:r[1],ent:r[2],act:r[3],sal:r[4],resp:r[5],ind:r[6]}))}
-function load(d,src){let a=Array.isArray(d)?d:d.indicadores,p=Array.isArray(d)?[]:d.procesos||[];S.ind=parse(a);tagB();S.proc=parseProc(p);S.src=src;let m=0;S.ind.forEach(i=>{if(i.b&&i.k==="plan")return;i.vals.forEach((v,k)=>{if(v!=null&&k>m)m=k})});if(!S.fix)S.mes=m;boot()}
+function load(d,src){let a=Array.isArray(d)?d:d.indicadores,p=Array.isArray(d)?[]:d.procesos||[];S.ind=parse(a);tagB();S.srv=Array.isArray(d)?null:d.actualizado;S.proc=parseProc(p);S.src=src;let m=0;S.ind.forEach(i=>{if(i.b&&i.k==="plan")return;i.vals.forEach((v,k)=>{if(v!=null&&k>m)m=k})});if(!S.fix)S.mes=m;boot()}
 const isB=i=>!!i.b,kind=i=>i.k;
 function tagB(){const R=S.ind.filter(i=>/PRESUP|PPTO/.test(N(i.area))||/PRESUP|PPTO/.test(N(i.name)));R.forEach((i,k)=>{const n=N(i.name);i.b=true;i.k=/PLANIF|PROGRAM|ASIGN|APROB|PIA|PIM|OPERATIVO|META/.test(n)?"plan":/EJECUC|EJECUT|GAST|REAL|DEVENG/.test(n)?"exe":(k===0&&R.length>1?"plan":"exe")});
  R.filter(i=>i.k==="plan"&&i.vals.every(v=>v==null)&&i.meta!=null).forEach(i=>i.vals=Array(12).fill(i.meta/12))}
@@ -133,7 +134,8 @@ function draw(){
  $("#recs").innerHTML=R.map(recHtml).join("")||'<div class="glass pad">Sin puntos de mejora este mes.</div>';
  $("#good").innerHTML=L.filter(i=>st(i)==="ok"&&trend(i)>0).map(i=>`<div class="glass rec ok"><span class="n">✔</span><div><h4>${i.name}</h4><p>${fmt(i,i.vals[S.mes])} frente a la meta de ${fmt(i,i.meta)} y con tendencia favorable. Documenta la práctica y replícala en otras áreas.</p></div></div>`).join("")||'<div class="glass pad">Aún no hay indicadores con tendencia favorable sostenida.</div>';
  drawMap();
- $("#upd").textContent="Actualizado "+new Date().toLocaleTimeString("es-PE");$("#src").textContent=S.src}
+ $("#upd").textContent=(S.srv?"Hoja leída a las ":"Actualizado ")+new Date(S.srv||Date.now()).toLocaleTimeString("es-PE");$("#src").textContent=S.src;diag()}
+function diag(){const B=S.ind.filter(isB);$("#diag").innerHTML=B.length?`<div style="overflow-x:auto"><table style="margin:auto;font-size:12px;border-collapse:collapse"><tr><th>Fila</th><th>Tipo</th>${MES.map(m=>`<th style="padding:3px 6px">${m.slice(0,3)}</th>`).join("")}</tr>${B.map(i=>`<tr><td style="padding:3px 6px">${i.name}</td><td style="padding:3px 6px">${i.k==="plan"?"Planificado":"Ejecutado"}</td>${i.vals.map(v=>`<td style="padding:3px 6px">${v==null?"·":Math.round(v).toLocaleString("es-PE")}</td>`).join("")}</tr>`).join("")}</table></div><p>«·» = celda vacía o que no es un número.</p>`:"No se encontró ninguna fila de presupuesto."}
 function drawMap(){
  const pr=S.proc.filter(p=>S.area==="Todas"||p.area===S.area),AG=[...new Set(S.proc.map(p=>p.area))];
  const sa=a=>{const x=S.ind.filter(i=>!isB(i)&&i.area===a).map(score).filter(v=>v!=null);return x.length?x.reduce((p,q)=>p+q,0)/x.length:null},cc=v=>v==null?"na":v>=.95?"ok":v>=.85?"warn":"bad",T={ok:"En meta",warn:"Observación",bad:"Fuera de meta",na:"Sin dato"};
@@ -153,7 +155,7 @@ $("#nav").innerHTML=V.map(v=>`<button data-v="${v[0]}" class="${v[0]==="resumen"
 $("#nav").onclick=e=>{const v=e.target.dataset.v;if(!v)return;V.forEach(x=>{$("#v-"+x[0]).classList.toggle("hide",x[0]!==v)});[...$("#nav").children].forEach(b=>b.classList.toggle("on",b.dataset.v===v));$("#areas").parentElement.style.display=v==="datos"?"none":"flex";if(v==="resumen")draw()};
 $("#map").onclick=e=>{const c=e.target.closest(".chev");if(c){S.area=c.dataset.a;boot()}};
 $("#mes").onchange=e=>{S.mes=+e.target.value;S.fix=true;draw()};
-let timer;function connect(u){clearInterval(timer);const f=()=>fetch(u,{cache:"no-store"}).then(r=>r.json()).then(d=>{load(d,"Conectado a Google Sheets")}).catch(e=>{if(S.ind.length)$("#src").textContent="Sin conexión — último dato";else load(DEMO,"Sin conexión — datos de demostración")});f();timer=setInterval(f,60000)}
+let timer;function connect(u){clearInterval(timer);const f=()=>fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(d=>{load(d,"Conectado a Google Sheets")}).catch(e=>{if(S.ind.length)$("#src").textContent="Sin conexión — último dato";else load(DEMO,"Sin conexión — datos de demostración")});f();timer=setInterval(f,60000)}
 $("#bcon").onclick=()=>{const u=$("#url").value.trim();if(!u)return;try{localStorage.setItem("nexora_url",u)}catch(e){}connect(u)};
 $("#bdemo").onclick=()=>{clearInterval(timer);try{localStorage.removeItem("nexora_url")}catch(e){}S.fix=false;load(DEMO,"Datos de demostración")};
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;clearInterval(timer);const r=new FileReader();r.onload=ev=>{const wb=XLSX.read(ev.target.result,{type:"array"}),g=n=>{const s=wb.Sheets[wb.SheetNames.find(x=>N(x)===n)]||null;return s?XLSX.utils.sheet_to_json(s,{header:1,defval:""}):null};
