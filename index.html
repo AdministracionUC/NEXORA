@@ -37,7 +37,24 @@ svg.sp{width:100%;height:36px;margin-top:6px}
 .step:not(:last-child):after{content:"➜";position:absolute;right:-17px;top:42%;color:var(--c1);z-index:2}.step h4{margin:0 0 6px;font-size:14px}.step p{margin:3px 0;font-size:12px;color:var(--dim)}.step p b{color:var(--tx)}
 .sec{font:700 17px Sora;margin:18px 0 10px}.hide{display:none}.src{font-size:13px;color:var(--dim);line-height:1.7}.src code{background:rgba(0,0,0,.4);padding:2px 6px;border-radius:6px;color:var(--c1)}
 .ring{width:90px;height:90px;float:right}
-@media(max-width:700px){.k2{grid-template-columns:1fr}.wrap{padding:10px}}
+
+.wrap{width:min(1280px,100%);margin:0 auto}
+header{flex-direction:column;text-align:center;justify-content:center}.brand{flex-direction:column;text-align:center;gap:6px}
+nav,.bar,#areas{justify-content:center}.bar{flex-direction:column}
+.kpi,.ic,.rec,.pad,.sec,.src,.step{text-align:center}.kpi:before{inset:0 0 auto 0;width:auto;height:4px}
+.ic .t,.ic .m{justify-content:center;gap:12px}.ic .m{flex-direction:column;gap:4px}
+.rec{flex-direction:column;align-items:center;border-left:0;border-top:4px solid var(--c)}
+.legend{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}.legend span{font-size:12px;padding:7px 13px;border-radius:20px;border:1px solid var(--bd);background:var(--glass)}
+.chain{display:flex;justify-content:center;flex-wrap:wrap;margin-bottom:6px}.chev{padding:13px 30px 13px 38px;background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.04));margin-left:-10px;font:600 12.5px Sora;cursor:pointer;transition:.25s;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%);box-shadow:inset 0 -3px 0 var(--c)}.chev:hover{filter:brightness(1.4);transform:translateY(-2px)}
+.ablock{padding:22px 16px 10px;margin-bottom:22px;border-top:3px solid var(--c)}
+.bw{height:7px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin:6px 0}.bw i{display:block;height:100%;background:var(--c,var(--c1));border-radius:6px;transition:width .8s}
+.flow{display:flex;flex-wrap:wrap;justify-content:center;gap:40px;overflow:visible;padding:22px 4px 14px}
+.step{width:250px;max-width:100%;min-width:0;padding:22px 14px 14px;border-top:3px solid var(--c)}.step:not(:last-child):after{right:-32px;top:48%;font-size:20px}
+.num{position:absolute;top:-17px;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));font:800 14px Sora;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(34,211,238,.5)}
+.blk{border-radius:10px;padding:8px 10px;font-size:12.5px}.blk b{display:block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;margin-bottom:2px}
+.b1{background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4)}.b2{background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.45)}.b3{background:rgba(244,114,182,.12);border:1px solid rgba(244,114,182,.4)}
+.dn{color:var(--dim);font-size:11px;line-height:1.5}.ctl{margin-top:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--c);font-size:12.5px}.ctl b{display:block;font-size:10.5px;letter-spacing:.6px;text-transform:uppercase;color:var(--dim);margin-bottom:4px}.cv{font:800 24px Sora;color:var(--c);margin:2px 0}.ctl small{color:var(--dim)}
+@media(max-width:700px){.step:not(:last-child):after{display:none}.flow{gap:26px}.k2{grid-template-columns:1fr}.wrap{padding:10px}}
 </style></head><body>
 <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
 <div class="wrap">
@@ -46,10 +63,10 @@ svg.sp{width:100%;height:36px;margin-top:6px}
   <svg width="46" height="46" viewBox="0 0 46 46"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#f472b6"/></linearGradient></defs><path d="M10 36V10l26 26V10" fill="none" stroke="url(#g)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="10" r="4" fill="#22d3ee"/><circle cx="36" cy="36" r="4" fill="#f472b6"/><circle cx="36" cy="10" r="4" fill="#8b5cf6"/></svg>
   <div><h1>NEXORA</h1><p>Conecta tus datos con tu próxima mejora</p></div>
  </div>
- <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="badge" id="src">Datos de demostración</span><span style="font-size:11.5px;color:var(--dim)" id="upd"></span></div>
+ <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center"><span class="badge" id="src">Datos de demostración</span><span style="font-size:11.5px;color:var(--dim)" id="upd"></span></div>
 </header>
 <nav id="nav"></nav>
-<div class="bar"><select id="mes"></select><div id="areas" style="display:flex;gap:6px;flex-wrap:wrap"></div></div>
+<div class="bar"><select id="mes"></select><div id="areas" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div></div>
 
 <section id="v-resumen">
  <div class="grid k4" id="kpis"></div>
@@ -62,9 +79,9 @@ svg.sp{width:100%;height:36px;margin-top:6px}
 <section id="v-map" class="hide"><div id="map"></div></section>
 <section id="v-datos" class="hide"><div class="grid k2">
  <div class="glass pad"><h3>1 · Conecta tu Google Sheets</h3><p class="src">Publica el Apps Script (archivo <code>Code.gs</code>) como aplicación web y pega aquí la URL. El panel se actualiza solo cada 60 s.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" id="url" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;min-width:200px"><button class="btn" id="bcon">Conectar</button></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><input type="text" id="url" placeholder="https://script.google.com/macros/s/…/exec" style="flex:1;min-width:200px"><button class="btn" id="bcon">Conectar</button></div></div>
  <div class="glass pad"><h3>2 · O sube tu Excel</h3><p class="src">Usa la plantilla <code>NEXORA_plantilla.xlsx</code> (hojas INDICADORES y PROCESOS). Se procesa en tu navegador; nada se envía a ningún servidor.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn">📂 Subir Excel<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label><a class="btn" href="NEXORA_plantilla.xlsx" download style="text-decoration:none">⬇ Descargar plantilla</a><button class="btn" id="bdemo">↺ Volver a demo</button></div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><label class="btn">📂 Subir Excel<input type="file" id="file" accept=".xlsx,.xls,.csv" hidden></label><a class="btn" href="NEXORA_plantilla.xlsx" download style="text-decoration:none">⬇ Descargar plantilla</a><button class="btn" id="bdemo">↺ Volver a demo</button></div></div>
  </div>
  <div class="glass pad"><h3>Cómo se interpreta tu plantilla</h3><p class="src">• <b>SENTIDO</b>: «Mayor es mejor» o «Menor es mejor». • <b>META</b>: valor objetivo. • Verde = en meta · Ámbar = a menos de 5 % de la meta · Rojo = fuera de meta. • Las filas con «PRESUPUESTO PLANIFICADO» y «PRESUPUESTO EJECUTADO» alimentan el gráfico de presupuesto. • Los porcentajes van como fracción (0.92 = 92 %).</p></div>
 </section>
@@ -77,12 +94,14 @@ const TIPS=[[/AUSENT/,"Cruza el ausentismo por área y turno, identifica causas 
 const TIP0="Define causa raíz, responsable y fecha de cierre, y revisa el indicador en el comité mensual.";
 let S={ind:[],proc:[],mes:0,area:"Todas",view:"resumen",src:"Datos de demostración"},CH={};
 const $=s=>document.querySelector(s),N=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().trim();
-const num=v=>v===""||v==null||isNaN(+v)?null:+v;
+const num=v=>{if(v===""||v==null)return null;if(typeof v==="number")return isFinite(v)?v:null;let t=String(v).trim(),p=t.includes("%");t=t.replace(/[^0-9.,\-]/g,"");if(!t||t==="-")return null;if(t.includes(",")&&t.includes("."))t=t.lastIndexOf(",")>t.lastIndexOf(".")?t.replace(/\./g,"").replace(",","."):t.replace(/,/g,"");else if(t.includes(","))t=/,\d{3}$/.test(t)?t.replace(/,/g,""):t.replace(",",".");const n=parseFloat(t);return isNaN(n)?null:p?n/100:n};
 function parse(g){const h=g.findIndex(r=>r.some(c=>N(c)==="ENERO"));if(h<0)return[];const H=g[h].map(N),ci=k=>H.findIndex(x=>x.startsWith(k)),cA=Math.max(ci("AREA"),ci("PROCESO")),cI=ci("INDICADOR"),cM=ci("METRICA"),cS=ci("SENTIDO"),cG=ci("META"),cE=H.indexOf("ENERO");let area="",out=[];
  for(const r of g.slice(h+1)){if(r[cA])area=String(r[cA]).trim();const name=String(r[cI]||"").trim();if(!name)continue;out.push({area,name,unit:String(r[cM]||"#").trim(),dir:/MENOR|BAJA/.test(N(r[cS]))?-1:1,meta:num(r[cG]),vals:Array.from({length:12},(_,i)=>num(r[cE+i]))})}return out}
 function parseProc(g){return g.slice(1).filter(r=>r[1]).map(r=>({area:String(r[0]||"").trim(),p:r[1],ent:r[2],act:r[3],sal:r[4],resp:r[5],ind:r[6]}))}
-function load(d,src){let a=Array.isArray(d)?d:d.indicadores,p=Array.isArray(d)?[]:d.procesos||[];S.ind=parse(a);S.proc=parseProc(p);S.src=src;let m=0;S.ind.forEach(i=>i.vals.forEach((v,k)=>{if(v!=null&&k>m)m=k}));if(!S.fix)S.mes=m;boot()}
-const isB=i=>N(i.name).includes("PRESUPUESTO"),kind=i=>N(i.name).includes("PLANIF")?"plan":"exe";
+function load(d,src){let a=Array.isArray(d)?d:d.indicadores,p=Array.isArray(d)?[]:d.procesos||[];S.ind=parse(a);tagB();S.proc=parseProc(p);S.src=src;let m=0;S.ind.forEach(i=>{if(i.b&&i.k==="plan")return;i.vals.forEach((v,k)=>{if(v!=null&&k>m)m=k})});if(!S.fix)S.mes=m;boot()}
+const isB=i=>!!i.b,kind=i=>i.k;
+function tagB(){const R=S.ind.filter(i=>/PRESUP|PPTO/.test(N(i.area))||/PRESUP|PPTO/.test(N(i.name)));R.forEach((i,k)=>{const n=N(i.name);i.b=true;i.k=/PLANIF|PROGRAM|ASIGN|APROB|PIA|PIM|OPERATIVO|META/.test(n)?"plan":/EJECUC|EJECUT|GAST|REAL|DEVENG/.test(n)?"exe":(k===0&&R.length>1?"plan":"exe")});
+ R.filter(i=>i.k==="plan"&&i.vals.every(v=>v==null)&&i.meta!=null).forEach(i=>i.vals=Array(12).fill(i.meta/12))}
 const fmt=(i,v)=>v==null?"—":i.unit==="%"?(v*100).toFixed(1)+"%":i.unit==="S/"?"S/ "+Math.round(v).toLocaleString("es-PE"):(+v.toFixed(2)).toLocaleString("es-PE")+(i.unit==="#"?"":" "+i.unit);
 function st(i){const v=i.vals[S.mes];if(v==null||i.meta==null)return"na";if(i.dir>0?v>=i.meta:v<=i.meta)return"ok";const g=i.meta===0?1:Math.abs(v-i.meta)/Math.abs(i.meta);return g<=.05?"warn":"bad"}
 function score(i){const v=i.vals[S.mes];if(v==null||i.meta==null)return null;if(i.dir>0)return Math.min(1,v/i.meta);if(v<=i.meta)return 1;return i.meta===0?0:i.meta/v}
@@ -103,8 +122,8 @@ function draw(){
  $("#kpis").innerHTML=`<div class="glass kpi" style="--a:var(--c1)"><small>Salud general</small><b id="k1">0</b><span>Promedio de cumplimiento de metas</span></div>
  <div class="glass kpi" style="--a:var(--ok)"><small>Indicadores en meta</small><b id="k2">0</b><span>de ${L.length} · ${warn} en observación</span></div>
  <div class="glass kpi" style="--a:var(--bad)"><small>Alertas críticas</small><b id="k3" style="color:var(--bad)">0</b><span>${bad.length?"Requieren plan de acción":"Todo dentro de rango"}</span></div>
- <div class="glass kpi" style="--a:var(--c2)"><small>Presupuesto ejecutado</small><b id="k4">0</b><span>${pa?`${"S/ "+Math.round(ea).toLocaleString("es-PE")} vs plan acumulado ${"S/ "+Math.round(pa).toLocaleString("es-PE")}`:"Agrega filas de presupuesto"}</span></div>`;
- count($("#k1"),health,v=>v.toFixed(0)+"%");count($("#k2"),okN,v=>Math.round(v));count($("#k3"),bad.length,v=>Math.round(v));count($("#k4"),pct,v=>v.toFixed(1)+"%");
+ <div class="glass kpi" style="--a:var(--c2)"><small>Presupuesto ejecutado</small><b id="k4">0</b><span>${pa?`${"S/ "+Math.round(ea).toLocaleString("es-PE")} vs plan acumulado ${"S/ "+Math.round(pa).toLocaleString("es-PE")}`:(ea?"Sin fila de presupuesto planificado":"Agrega filas de presupuesto")}</span></div>`;
+ count($("#k1"),health,v=>v.toFixed(0)+"%");count($("#k2"),okN,v=>Math.round(v));count($("#k3"),bad.length,v=>Math.round(v));pa?count($("#k4"),pct,v=>v.toFixed(1)+"%"):count($("#k4"),ea,v=>"S/ "+Math.round(v).toLocaleString("es-PE"));
  const ar=areas().map(a=>{const s=S.ind.filter(i=>!isB(i)&&i.area===a).map(score).filter(x=>x!=null);return[a,s.length?s.reduce((x,y)=>x+y,0)/s.length*100:0]});
  chart("cArea",{type:"bar",data:{labels:ar.map(x=>x[0]),datasets:[{data:ar.map(x=>+x[1].toFixed(1)),borderRadius:8,backgroundColor:ar.map(x=>x[1]>=95?"rgba(52,211,153,.75)":x[1]>=85?"rgba(251,191,36,.75)":"rgba(251,113,133,.75)")}]},options:{indexAxis:"y",maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{max:100,grid:{color:"rgba(255,255,255,.06)"}},y:{grid:{display:false}}}}});
  const mm=MES.map(m=>m.slice(0,3)),cum=[];let c=0;MES.forEach((_,k)=>{const e=E.map(i=>i.vals[k]);if(e.every(v=>v==null)){cum.push(null);return}c+=e.reduce((a,b)=>a+(b||0),0);cum.push(c)});
@@ -113,9 +132,17 @@ function draw(){
  $("#cards").innerHTML=L.map(i=>`<div class="glass ic ${st(i)}"><div class="t"><span>${i.area}</span><span>${["↘","→","↗"][Math.sign(trend(i))+1]}</span></div><div style="font-weight:600;font-size:14px;min-height:36px">${i.name}</div><div class="v">${fmt(i,i.vals[S.mes])}</div><div class="m"><span><i class="dot"></i>Meta ${i.meta==null?"—":(i.dir>0?"≥ ":"≤ ")+fmt(i,i.meta)}</span><span>${{ok:"En meta",warn:"Observación",bad:"Fuera de meta",na:"Sin dato"}[st(i)]}</span></div>${spark(i)}</div>`).join("");
  $("#recs").innerHTML=R.map(recHtml).join("")||'<div class="glass pad">Sin puntos de mejora este mes.</div>';
  $("#good").innerHTML=L.filter(i=>st(i)==="ok"&&trend(i)>0).map(i=>`<div class="glass rec ok"><span class="n">✔</span><div><h4>${i.name}</h4><p>${fmt(i,i.vals[S.mes])} frente a la meta de ${fmt(i,i.meta)} y con tendencia favorable. Documenta la práctica y replícala en otras áreas.</p></div></div>`).join("")||'<div class="glass pad">Aún no hay indicadores con tendencia favorable sostenida.</div>';
- const pr=S.proc.filter(p=>S.area==="Todas"||p.area===S.area),ag=[...new Set(pr.map(p=>p.area))];
- $("#map").innerHTML=ag.map(a=>`<div class="sec">${a}</div><div class="flow">${pr.filter(p=>p.area===a).map(p=>{const m=S.ind.find(i=>!isB(i)&&p.ind&&N(i.name).includes(N(p.ind)));const s=m?st(m):"na";return`<div class="glass step ${s}"><h4>${p.p}</h4><p><b>Entrada:</b> ${p.ent||"—"}</p><p><b>Actividad:</b> ${p.act||"—"}</p><p><b>Salida:</b> ${p.sal||"—"}</p><p><b>Responsable:</b> ${p.resp||"—"}</p><p><i class="dot"></i>${m?`${m.name}: <b>${fmt(m,m.vals[S.mes])}</b>`:"Sin indicador asociado"}</p></div>`}).join("")}</div>`).join("")||'<div class="glass pad">Agrega la hoja PROCESOS para ver el mapa de control de procesos.</div>';
+ drawMap();
  $("#upd").textContent="Actualizado "+new Date().toLocaleTimeString("es-PE");$("#src").textContent=S.src}
+function drawMap(){
+ const pr=S.proc.filter(p=>S.area==="Todas"||p.area===S.area),AG=[...new Set(S.proc.map(p=>p.area))];
+ const sa=a=>{const x=S.ind.filter(i=>!isB(i)&&i.area===a).map(score).filter(v=>v!=null);return x.length?x.reduce((p,q)=>p+q,0)/x.length:null},cc=v=>v==null?"na":v>=.95?"ok":v>=.85?"warn":"bad",T={ok:"En meta",warn:"Observación",bad:"Fuera de meta",na:"Sin dato"};
+ if(!S.proc.length){$("#map").innerHTML='<div class="glass pad">Agrega la hoja PROCESOS para ver el mapa de control de procesos.</div>';return}
+ const lg='<div class="legend"><span>① 📥 <b>Entrada</b>: lo que necesita el proceso</span><span>② ⚙ <b>Actividad</b>: lo que se hace</span><span>③ 📤 <b>Salida</b>: lo que entrega</span><span>④ 📊 <b>Indicador</b>: cómo sabes si va bien</span></div>';
+ const ch='<div class="chain"><div class="chev na" data-a="Todas">🌐 Todas</div>'+AG.map(a=>{const v=sa(a);return`<div class="chev ${cc(v)}" data-a="${a}">${a}${v==null?"":" · "+Math.round(v*100)+"%"}</div>`}).join("")+'</div><p class="src" style="margin:4px 0 18px">Toca un área para ver solo sus procesos</p>';
+ const bd=[...new Set(pr.map(p=>p.area))].map(a=>{const v=sa(a);return`<div class="glass ablock ${cc(v)}"><div class="sec" style="margin:0">${a} <span style="color:var(--c)">${v==null?"":Math.round(v*100)+"%"}</span></div><div class="bw" style="max-width:300px;margin:6px auto"><i style="width:${v==null?0:Math.round(v*100)}%"></i></div><div class="flow">${pr.filter(p=>p.area===a).map((p,k)=>{const m=S.ind.find(i=>!isB(i)&&p.ind&&N(i.name).includes(N(p.ind))),s=m?st(m):"na",q=m?score(m):0;
+  return`<div class="glass step ${s}"><div class="num">${k+1}</div><h4>${p.p}</h4><div class="blk b1"><b>📥 Entrada</b>${p.ent||"—"}</div><div class="dn">▼</div><div class="blk b2"><b>⚙ Actividad</b>${p.act||"—"}</div><div class="dn">▼</div><div class="blk b3"><b>📤 Salida</b>${p.sal||"—"}</div><p>👤 ${p.resp||"—"}</p><div class="ctl"><b>📊 Indicador de control</b>${m?`<div>${m.name}</div><div class="cv">${fmt(m,m.vals[S.mes])}</div><div class="bw"><i style="width:${Math.round((q||0)*100)}%"></i></div><small><i class="dot"></i>${T[s]} · meta ${m.meta==null?"—":fmt(m,m.meta)}</small>`:"<small>Sin indicador asociado</small>"}</div></div>`}).join("")}</div></div>`}).join("");
+ $("#map").innerHTML=lg+ch+bd}
 function recs(){return list().filter(i=>st(i)==="bad"||st(i)==="warn"||(st(i)==="ok"&&trend(i)<0)).map(i=>({i,s:st(i),g:st(i)==="ok"?0:gap(i),w:trend(i)<0})).sort((a,b)=>b.g-a.g)}
 function recHtml(r,k){const i=r.i,s=r.s==="ok"?"warn":r.s;return`<div class="glass rec ${s}"><span class="n">${k+1}</span><div><h4>${i.name} <span style="color:var(--dim);font-weight:400">· ${i.area}</span></h4><p>${r.s==="ok"?"Está en meta pero empeora tres meses seguidos":`Actual ${fmt(i,i.vals[S.mes])} vs meta ${fmt(i,i.meta)} (brecha ${(r.g*100).toFixed(0)}%)`}${r.w&&r.s!=="ok"?" y con tendencia desfavorable":""}. <b style="color:var(--tx)">Acción sugerida:</b> ${tip(i)}</p></div></div>`}
 function boot(){const sel=$("#mes");sel.innerHTML=MES.map((m,k)=>`<option value="${k}">${m[0]+m.slice(1).toLowerCase()}</option>`).join("");sel.value=S.mes;
@@ -124,12 +151,13 @@ function boot(){const sel=$("#mes");sel.innerHTML=MES.map((m,k)=>`<option value=
 const V=[["resumen","📊 Resumen"],["ind","📈 Indicadores"],["mej","🎯 Mejoras"],["map","🗺 Mapa de procesos"],["datos","🔌 Conectar datos"]];
 $("#nav").innerHTML=V.map(v=>`<button data-v="${v[0]}" class="${v[0]==="resumen"?"on":""}">${v[1]}</button>`).join("");
 $("#nav").onclick=e=>{const v=e.target.dataset.v;if(!v)return;V.forEach(x=>{$("#v-"+x[0]).classList.toggle("hide",x[0]!==v)});[...$("#nav").children].forEach(b=>b.classList.toggle("on",b.dataset.v===v));$("#areas").parentElement.style.display=v==="datos"?"none":"flex";if(v==="resumen")draw()};
+$("#map").onclick=e=>{const c=e.target.closest(".chev");if(c){S.area=c.dataset.a;boot()}};
 $("#mes").onchange=e=>{S.mes=+e.target.value;S.fix=true;draw()};
-let timer;function connect(u){clearInterval(timer);const f=()=>fetch(u,{cache:"no-store"}).then(r=>r.json()).then(d=>{load(d,"Conectado a Google Sheets")}).catch(e=>{$("#src").textContent="Sin conexión — último dato"});f();timer=setInterval(f,60000)}
+let timer;function connect(u){clearInterval(timer);const f=()=>fetch(u,{cache:"no-store"}).then(r=>r.json()).then(d=>{load(d,"Conectado a Google Sheets")}).catch(e=>{if(S.ind.length)$("#src").textContent="Sin conexión — último dato";else load(DEMO,"Sin conexión — datos de demostración")});f();timer=setInterval(f,60000)}
 $("#bcon").onclick=()=>{const u=$("#url").value.trim();if(!u)return;try{localStorage.setItem("nexora_url",u)}catch(e){}connect(u)};
 $("#bdemo").onclick=()=>{clearInterval(timer);try{localStorage.removeItem("nexora_url")}catch(e){}S.fix=false;load(DEMO,"Datos de demostración")};
 $("#file").onchange=e=>{const f=e.target.files[0];if(!f)return;clearInterval(timer);const r=new FileReader();r.onload=ev=>{const wb=XLSX.read(ev.target.result,{type:"array"}),g=n=>{const s=wb.Sheets[wb.SheetNames.find(x=>N(x)===n)]||null;return s?XLSX.utils.sheet_to_json(s,{header:1,defval:""}):null};
  const a=g("INDICADORES")||XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:""});S.fix=false;load({indicadores:a,procesos:g("PROCESOS")||[]},"Excel: "+f.name)};r.readAsArrayBuffer(f)};
-let u=new URLSearchParams(location.search).get("sheet")||"https://script.google.com/macros/s/AKfycbyWyT9TKalT6w03goKDsuCSGtVWv4dnKma7oZBGLLmJO3zn0ld2bDw3VZytRLL9j0e1Tg/exec";try{u=u||localStorage.getItem("nexora_url")}catch(e){}
-if(u){$("#url").value=u;load(DEMO,"Datos de demostración");connect(u)}else load(DEMO,"Datos de demostración");
+let u=new URLSearchParams(location.search).get("sheet");try{u=u||localStorage.getItem("nexora_url")}catch(e){}
+if(u){$("#url").value=u;$("#src").textContent="Conectando…";connect(u)}else load(DEMO,"Datos de demostración");
 </script></body></html>
